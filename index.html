@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f4eb">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>からだの記録</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header class="mast"><span class="brand">からだの記録</span><button id="backup" class="quiet">バックアップ</button></header>
+<main>
+<section class="hero">
+<h1 id="heading">今日の記録</h1>
+<nav aria-label="表示切替"><button id="day" aria-pressed="true">日ごと</button><button id="history" aria-pressed="false">期間で見る</button></nav>
+<div id="day-controls" class="controls">
+<button id="prev" class="arrow" aria-label="前の日">‹</button><input id="date" type="date" aria-label="記録日"><button id="next" class="arrow" aria-label="次の日">›</button><button id="today" class="quiet">今日</button>
+</div>
+<div id="range-controls" class="controls" hidden><label>開始日<input id="from" type="date"></label><label>終了日<input id="to" type="date"></label></div>
+</section>
+<p id="status" role="status"></p>
+<section id="records" aria-label="記録一覧"></section>
+</main>
+<dialog id="editor">
+<form id="entry">
+<h2 id="editor-title"></h2>
+<label>日付<input name="date" type="date" required></label>
+<div id="fields"></div>
+<p class="error" id="edit-error" role="alert"></p>
+<div class="actions"><button type="button" id="cancel" class="quiet">キャンセル</button><button id="save" class="primary">保存</button></div>
+</form>
+</dialog>
+<dialog id="backup-dialog">
+<h2>バックアップ</h2>
+<p>書き出すファイルには検査結果などが含まれます。保存先や共有先はご自身で選んでください。</p>
+<div class="backup-actions"><button id="export" class="primary">ファイルを書き出す</button><label>バックアップを取り込む<input id="import" type="file" accept=".json,application/json"></label></div>
+<p id="backup-status" role="status"></p>
+<form method="dialog"><button class="quiet">閉じる</button></form>
+</dialog>
+</body>
+</html>
